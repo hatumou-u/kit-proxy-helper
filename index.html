@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIT Proxy Helper</title>
+<meta name="description" content="学内LANでつながらないアプリを、学内プロキシ経由でつながるようにするWindows用ツール">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --fg: #1c1917;
+    --muted: #78716c;
+    --line: #e7e5e4;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent-fg: #ffffff;
+    --ok: #15803d;
+    --ng: #b91c1c;
+    --code: #f5f5f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a09;
+      --fg: #e7e5e4;
+      --muted: #a8a29e;
+      --line: #292524;
+      --card: #1c1917;
+      --accent: #60a5fa;
+      --accent-fg: #0c0a09;
+      --ok: #4ade80;
+      --ng: #f87171;
+      --code: #292524;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    line-height: 1.75;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
+  header { margin-bottom: 40px; }
+  .version {
+    display: inline-block; font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; margin-bottom: 12px;
+  }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .lead { font-size: 17px; color: var(--muted); margin: 0 0 28px; }
+  .download {
+    display: inline-block; background: var(--accent); color: var(--accent-fg);
+    text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 8px;
+  }
+  .download:hover { opacity: 0.9; }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  h2 { font-size: 20px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 1.4em; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 4px 0 16px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  .yes { color: var(--ok); font-weight: 600; }
+  .no { color: var(--ng); font-weight: 600; }
+  code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em;
+    background: var(--code); padding: 1px 5px; border-radius: 4px;
+  }
+  pre {
+    background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; line-height: 1.6;
+  }
+  pre code { background: none; padding: 0; }
+  .hash { word-break: break-all; }
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; margin: 0 0 16px; font-size: 15px;
+  }
+  footer { margin-top: 64px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <span class="version">v1.1 ・ 2026-12-11 ・ Windows 10 / 11</span>
+  <h1>KIT Proxy Helper</h1>
+  <p class="lead">学内LANだけでつながらないアプリを、学内プロキシ経由でつながるようにするツールです。</p>
+  <a class="download" href="kit-proxy-helper-1.1.zip" download>ダウンロード（zip）</a>
+  <div class="meta">kit-proxy-helper-1.1.zip ・ 25 KB</div>
+</header>
+
+<h2>なぜつながらないのか</h2>
+<p>学内LANでは、外のインターネットへの直接の通信が止められていて、学内のプロキシを通った通信だけが外に出られます。ブラウザやほとんどのアプリは自動でプロキシを使いますが、<strong>プロキシを無視して直接つなごうとするアプリ</strong>があり、それらは学内だけつながりません。このツールは、そういうアプリにも学内プロキシを使わせます。</p>
+<div class="note">学校のフィルタを回避するツールではありません。通信はすべて学校のプロキシを通るので、学校が止めているものは使えないままです。</div>
+
+<h2>対応しているアプリ</h2>
+<table>
+  <tr><th>アプリ</th><th>症状</th><th>対応</th></tr>
+  <tr><td>ChatGPT デスクトップアプリ</td><td>つながらない</td><td class="yes">対応</td></tr>
+  <tr><td>VS Code の OpenAI 拡張機能</td><td>動かない</td><td class="yes">対応（VS Code の再起動が必要）</td></tr>
+  <tr><td>Spotify</td><td>つながらない</td><td class="yes">対応</td></tr>
+  <tr><td>Discord</td><td>「Checking for updates...」で止まる</td><td class="yes">対応</td></tr>
+  <tr><td>git / pip / npm など</td><td>外につながらない</td><td class="yes">多くは対応</td></tr>
+  <tr><td>Discord の通話・画面共有</td><td>つながらない</td><td class="no">非対応</td></tr>
+  <tr><td>オンラインゲーム</td><td>つながらない</td><td class="no">非対応</td></tr>
+</table>
+<p>通話やゲームはUDPという方式で通信していて、学内プロキシでは原理的に通せません。</p>
+
+<h2>インストール</h2>
+<ol>
+  <li>zip を右クリック →「プロパティ」→「<strong>許可する</strong>」にチェック → OK</li>
+  <li>展開して <code>install.bat</code> をダブルクリック（管理者権限の確認が出たら「はい」）</li>
+  <li><code>check.bat</code> を実行して、全部 <code>[OK]</code> なら完了</li>
+</ol>
+<p>あとは何もしなくてOKです。学内か学外かを自動で判定して、設定を切り替えます。v1.0 を使っている人も、そのまま上から <code>install.bat</code> を実行すれば更新できます。展開したフォルダは <code>check.bat</code> などで使うので残しておいてください。</p>
+
+<h2>付属ツール</h2>
+<table>
+  <tr><th>ファイル</th><th>役割</th></tr>
+  <tr><td><code>check.bat</code></td><td>正しく動いているか確認する（設定は変更しない）</td></tr>
+  <tr><td><code>stop.bat</code></td><td>一時停止。設定をすべて元に戻す</td></tr>
+  <tr><td><code>resume.bat</code></td><td>再開する</td></tr>
+  <tr><td><code>uninstall.bat</code></td><td>完全に削除する</td></tr>
+</table>
+
+<h2>警告が出る理由</h2>
+<p>個人が作った署名のないツールなので、Windows がダウンロード時や実行時に警告を出すことがあります。中身はすべてテキストファイル（<code>.bat</code> / <code>.ps1</code> / <code>.md</code>）なので、メモ帳で開いて何をするか確認できます。PCに加える変更は、同梱の README にすべて書いてあります。</p>
+
+<h2>ファイルの確認</h2>
+<p>ダウンロードしたファイルが本物か、PowerShell で確認できます。</p>
+<pre><code>Get-FileHash .\kit-proxy-helper-1.1.zip -Algorithm SHA256</code></pre>
+<p>表示された値が次と一致すればOKです。</p>
+<pre class="hash"><code>0D24146A32B8EAD2F150350DA51B93CC9716ABE0A15EA34186B718406C92B456</code></pre>
+
+<h2>更新履歴</h2>
+<p><strong>v1.1</strong>（2026-12-11）</p>
+<ul>
+  <li>追加：check.bat（動作チェック）、stop.bat（一時停止）、resume.bat（再開）</li>
+  <li>修正：停止後に Discord のアップデート確認が通らなくなる不具合</li>
+  <li>修正：リレーが接続を落とすことがある不具合</li>
+</ul>
+<p><strong>v1.0</strong>（2026-12-04）最初のバージョン</p>
+
+<footer>
+  <p>個人が作った非公式のツールです。金沢工業大学とは関係ありません。自己責任で使ってください。学内ネットワークの利用規程は必ず守ってください。</p>
+</footer>
+
+</main>
+</body>
+</html>
